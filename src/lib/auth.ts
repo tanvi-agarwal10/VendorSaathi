@@ -8,6 +8,10 @@ import {
 
 const JWT_SECRET = process.env.JWT_SECRET as string;
 
+if (!JWT_SECRET) {
+  console.warn("WARNING: JWT_SECRET is not defined in environment variables. Auth will fail.");
+}
+
 export type AuthResult =
   | { success: true; payload: JwtPayload }
   | { success: false; status: number; message: string };
@@ -31,7 +35,8 @@ export function getAuth(req: Request): AuthResult {
       return { success: false, status: 403, message: "Invalid token payload" };
     }
     return { success: true, payload: parsed.data };
-  } catch {
+  } catch (error) {
+    console.error("JWT Verification Error:", error);
     return { success: false, status: 403, message: "Invalid or expired token" };
   }
 }
@@ -70,9 +75,13 @@ export function getAuthWithRole(
 
 /**
  * If auth failed, returns a NextResponse you can return immediately.
- * Use: const auth = getAuthWithRole(req, "ADMIN"); if (auth.success === false) return authResponse(auth);
+ * Use: const auth = getAuthWithRole(req, "ADMIN"); if (!auth.success) return authResponse(auth);
  */
 export function authResponse(auth: AuthResult): NextResponse {
+  if (auth.success) {
+    // Should not typically call authResponse on success, but handle gracefully
+    return NextResponse.json({ success: true }, { status: 200 });
+  }
   return NextResponse.json(
     { success: false, message: auth.message },
     { status: auth.status }

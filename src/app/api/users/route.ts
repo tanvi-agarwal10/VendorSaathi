@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAuth, getAuthWithRole } from "@/lib/auth";
+import { getAuth } from "@/lib/auth";
 
 /**
  * GET /api/users – returns current user from JWT (any authenticated user).

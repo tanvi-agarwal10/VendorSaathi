@@ -13,6 +13,15 @@ src/
  ├── app/          # Routes, layouts, and pages using Next.js App Router
  ├── components/   # Reusable UI components (buttons, cards, navbar)
  ├── lib/          # Utility functions, helpers, and configuration files
+```
+
+### API routes (Next.js 13+ App Router)
+
+- **Next.js version**: 16.x (App Router).
+- **Route location**: With a `src/` directory, API routes live under **`src/app/api/`**.
+- **Path = URL**: `src/app/api/auth/login/route.ts` → **`POST /api/auth/login`**.
+- **Handler**: Export a **named** function per method (`export async function POST(req)`), not a default export.
+- **Auth routes**: `src/app/api/auth/login/route.ts`, `src/app/api/auth/signup/route.ts`.
 
 ## Screenshot evidence 
 screenshots/server.png
